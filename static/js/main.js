@@ -1,19 +1,16 @@
-// Configuración aislada del motor de Tailwind CSS para mapear tus clases
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        'ods-bg':      '#E6E6FA', // Fondo Lavanda Claro
-        'ods-white':   '#F0F0F0', // Paneles de interfaz
-        'ods-purple':  '#A020F0', // Morado corporativo
-        'ods-dark':    '#1A1A24', // Texto de contraste
-        'ods-border':  '#D1D1E9', // Bordes
-      },
-      fontFamily: {
-        display: ['Barlow Condensed', 'sans-serif'],
-        ui:      ['Rajdhani', 'sans-serif'],
-        mono:    ['JetBrains Mono', 'monospace'],
-      },
-    }
+// Captura de los elementos del DOM necesarios para el menú móvil
+const btnMenu = document.getElementById('btn-menu');
+const menuMovil = document.getElementById('menu-movil');
+const iconHamburger = document.getElementById('icon-hamburger');
+
+// Escuchador de eventos para alternar la visibilidad del menú
+btnMenu.addEventListener('click', () => {
+  menuMovil.classList.toggle('hidden');
+  
+  // Cambia dinámicamente el trazado SVG (de barras a "X")
+  if (menuMovil.classList.contains('hidden')) {
+    iconHamburger.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+  } else {
+    iconHamburger.setAttribute('d', 'M6 18L18 6M6 6l12 12');
   }
-}
+});
